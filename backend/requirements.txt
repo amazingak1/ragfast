@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+langchain
+langchain-community
+langchain-huggingface
+langchain-google-genai
+google-genai
+google-generativeai
+python-dotenv
+faiss-cpu
+sentence-transformers
+pypdf
+docx2txt
+tiktoken
