@@ -5,7 +5,15 @@ import { Upload, Paperclip, Send, Moon, Sun, X, FileText, Image as ImageIcon, Vi
 
 const FileUploadChat = () => {
   const [isDarkMode, setIsDarkMode] = useState(true);
-  const [messages, setMessages] = useState([
+  type Message = {
+    id: number;
+    type: string;
+    content: string;
+    timestamp: Date;
+    files?: any[];
+  };
+
+  const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
       type: 'ai',
