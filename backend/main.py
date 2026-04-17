@@ -43,7 +43,7 @@ import logging
 logger = logging.getLogger("uvicorn.error")
 
 if GOOGLE_API_KEY:
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004", google_api_key=GOOGLE_API_KEY)
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001", google_api_key=GOOGLE_API_KEY)
 else:
     logger.warning("GOOGLE_API_KEY not found. Embeddings will fail if used.")
     embeddings = None
