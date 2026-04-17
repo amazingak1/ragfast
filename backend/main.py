@@ -14,8 +14,7 @@ from langchain_community.document_loaders import (
     Docx2txtLoader,
     TextLoader
 )
-from langchain_huggingface import HuggingFaceEmbeddings
-
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 # Gemini SDK
 from google import genai
 from groq import Groq
@@ -40,7 +39,15 @@ app.add_middleware(
 )
 
 # Global variables for state (for demo purposes)
-embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+import logging
+logger = logging.getLogger("uvicorn.error")
+
+if GOOGLE_API_KEY:
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004", google_api_key=GOOGLE_API_KEY)
+else:
+    logger.warning("GOOGLE_API_KEY not found. Embeddings will fail if used.")
+    embeddings = None
+
 vectorstore = None
 chat_history = []
 
