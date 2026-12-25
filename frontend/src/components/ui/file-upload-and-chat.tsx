@@ -33,7 +33,7 @@ const FileUploadChat = () => {
   useEffect(() => {
     const checkBackend = async () => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+        const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
         const res = await fetch(apiUrl);
         if (res.ok) {
           setIsBackendOnline(true);
@@ -142,7 +142,7 @@ const FileUploadChat = () => {
       setIsTyping(true);
 
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+        const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
 
         // Upload attached files
         for (const fileObj of attachedFiles) {
